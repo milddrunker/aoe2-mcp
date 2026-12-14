@@ -1,0 +1,154 @@
+; EcoPartner - a local skirmish economy ally for AoE II DE.
+; Only player 1 can request a profile. No rules are loaded for multiplayer.
+#load-if-not-defined UP-MULTIPLAYER-GAME
+#load-if-defined DE-GAME-AGE2
+#load-if-not-defined UP-SCENARIO-GAME
+#load-if-defined UP-HUMAN-ALLY
+
+; Initialize once. The gatherer percentages are targets, not exact counts.
+(defrule
+    (player-human 1)
+    (player-in-game 1)
+    (stance-toward 1 ally)
+    (players-stance 1 ally)
+=>
+    (set-strategic-number sn-cap-civilian-explorers 0)
+    (set-strategic-number sn-cap-civilian-builders 4)
+    (set-strategic-number sn-food-gatherer-percentage 45)
+    (set-strategic-number sn-wood-gatherer-percentage 35)
+    (set-strategic-number sn-gold-gatherer-percentage 15)
+    (set-strategic-number sn-stone-gatherer-percentage 5)
+    (chat-to-player 1 "EcoPartner BALANCED")
+    (disable-self)
+)
+
+; Acknowledge before updating weights so each request gets one response.
+(defrule
+    (player-human 1)
+    (player-in-game 1)
+    (stance-toward 1 ally)
+    (players-stance 1 ally)
+    (taunt-detected 1 1)
+=>
+    (acknowledge-taunt 1 1)
+    (set-strategic-number sn-food-gatherer-percentage 45)
+    (set-strategic-number sn-wood-gatherer-percentage 35)
+    (set-strategic-number sn-gold-gatherer-percentage 15)
+    (set-strategic-number sn-stone-gatherer-percentage 5)
+    (chat-to-player 1 "EcoPartner BALANCED")
+)
+
+(defrule
+    (player-human 1)
+    (player-in-game 1)
+    (stance-toward 1 ally)
+    (players-stance 1 ally)
+    (taunt-detected 1 3)
+=>
+    (acknowledge-taunt 1 3)
+    (set-strategic-number sn-food-gatherer-percentage 65)
+    (set-strategic-number sn-wood-gatherer-percentage 25)
+    (set-strategic-number sn-gold-gatherer-percentage 5)
+    (set-strategic-number sn-stone-gatherer-percentage 5)
+    (chat-to-player 1 "EcoPartner FOOD")
+)
+
+(defrule
+    (player-human 1)
+    (player-in-game 1)
+    (stance-toward 1 ally)
+    (players-stance 1 ally)
+    (taunt-detected 1 4)
+=>
+    (acknowledge-taunt 1 4)
+    (set-strategic-number sn-food-gatherer-percentage 30)
+    (set-strategic-number sn-wood-gatherer-percentage 60)
+    (set-strategic-number sn-gold-gatherer-percentage 5)
+    (set-strategic-number sn-stone-gatherer-percentage 5)
+    (chat-to-player 1 "EcoPartner WOOD")
+)
+
+(defrule
+    (player-human 1)
+    (player-in-game 1)
+    (stance-toward 1 ally)
+    (players-stance 1 ally)
+    (taunt-detected 1 5)
+=>
+    (acknowledge-taunt 1 5)
+    (set-strategic-number sn-food-gatherer-percentage 30)
+    (set-strategic-number sn-wood-gatherer-percentage 25)
+    (set-strategic-number sn-gold-gatherer-percentage 40)
+    (set-strategic-number sn-stone-gatherer-percentage 5)
+    (chat-to-player 1 "EcoPartner GOLD")
+)
+
+(defrule
+    (player-human 1)
+    (player-in-game 1)
+    (stance-toward 1 ally)
+    (players-stance 1 ally)
+    (taunt-detected 1 6)
+=>
+    (acknowledge-taunt 1 6)
+    (set-strategic-number sn-food-gatherer-percentage 30)
+    (set-strategic-number sn-wood-gatherer-percentage 25)
+    (set-strategic-number sn-gold-gatherer-percentage 5)
+    (set-strategic-number sn-stone-gatherer-percentage 40)
+    (chat-to-player 1 "EcoPartner STONE")
+)
+
+; Limited early-game economy for land maps and a conventional town start.
+(defrule
+    (unit-type-count-total villager < 24)
+    (can-train villager)
+=>
+    (train villager)
+)
+
+(defrule
+    (housing-headroom < 3)
+    (population-headroom > 0)
+    (building-type-count-total house < 6)
+    (can-build house)
+=>
+    (build house)
+)
+
+(defrule
+    (building-type-count-total lumber-camp == 0)
+    (can-build lumber-camp)
+=>
+    (build lumber-camp)
+)
+
+(defrule
+    (building-type-count-total mill == 0)
+    (building-type-count lumber-camp >= 1)
+    (can-build mill)
+=>
+    (build mill)
+)
+
+(defrule
+    (building-type-count-total mining-camp == 0)
+    (building-type-count mill >= 1)
+    (can-build mining-camp)
+=>
+    (build mining-camp)
+)
+
+(defrule
+    (building-type-count mill >= 1)
+    (building-type-count-total farm < 8)
+    (wood-amount >= 150)
+    (food-amount < 300)
+    (can-build farm)
+=>
+    (build farm)
+)
+
+#end-if
+#end-if
+#end-if
+#end-if

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aoe2-mcp": {
+      "command": "D:/Games/aoe2-mcp/.venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "aoe2_mcp"
+      ]
+    }
+  }
+}
